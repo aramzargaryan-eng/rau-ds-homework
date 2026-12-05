@@ -1,0 +1,16 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void clear_test(){
+    MaxHeap<int> heap;
+    for(int i = 1; i <= 14; ++i){
+        heap.push(i);
+    }
+    assert(heap.size() == 14);
+
+    heap.clear();
+    assert(heap.empty());
+
+    std::cout << "clear test passed\n";
+}
+

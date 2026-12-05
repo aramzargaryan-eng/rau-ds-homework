@@ -1,0 +1,33 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void top_test(){
+    MaxHeap<int> heap;
+    heap.push(1);
+    heap.push(5);
+    heap.push(15);
+    heap.push(28);
+    heap.push(94);
+
+    assert(heap.top() == 94);
+    assert(heap.top() != 100);
+
+    heap.push(366);
+    assert(heap.top() == 366);
+
+    heap.push(36);
+    assert(heap.top() == 366);
+
+    heap.clear();
+
+    bool thrown = false;
+    try{
+        heap.top();
+    }
+    catch(const std::out_of_range& ){
+        thrown = true;
+    }
+    assert(thrown);
+
+    std::cout << "top test passed\n";
+}

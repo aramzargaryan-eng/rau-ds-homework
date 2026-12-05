@@ -1,0 +1,9 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void default_constructor_test(){
+    MaxHeap<int> heap;
+    assert(heap.empty());
+    assert(heap.size() == 0);
+    std::cout << "default constructor test passed\n";
+}

@@ -1,0 +1,13 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void isHeap_test(){
+    std::vector<int> heap1 = {67, 37, 56, 32, 33, 48};
+    assert(MaxHeap<int>::isHeap(heap1));
+    std::vector<int> heap2 = {1, 2, 3, 4, 6};
+    assert(!MaxHeap<int>::isHeap(heap2));
+    std::vector<int> heap3;
+    assert(MaxHeap<int>::isHeap(heap3));
+
+    std::cout << "isHeap test passed\n";
+}

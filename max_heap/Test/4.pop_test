@@ -1,0 +1,35 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void pop_test(){
+    MaxHeap<int> heap;
+    heap.push(34);
+    heap.push(356);
+    heap.push(36);
+    heap.push(78);
+    heap.push(67);
+
+    assert(heap.top() == 356);
+    heap.pop();
+    assert(heap.top() == 78);
+    heap.pop();
+    assert(heap.top() == 67);
+    assert(heap.size() == 3);
+    heap.pop();
+    assert(heap.top() == 36);   
+    heap.pop();
+    assert(heap.size() == 1);
+    heap.pop();
+    assert(heap.empty());
+
+    bool thrown = false;
+    try{
+        heap.pop();
+    }
+    catch(const std::out_of_range& ){
+        thrown = true;
+    }
+    assert(thrown);
+
+    std::cout << "pop test passed\n";
+}

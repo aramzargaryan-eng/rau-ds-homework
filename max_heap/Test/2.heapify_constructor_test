@@ -1,0 +1,11 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void heapify_constructor_test(){
+    std::vector<int> vec = {9, 11, 7, 34, 67, 37};
+    MaxHeap<int> heap(vec);
+    assert(heap.top() == 67);
+    assert(heap.size() == 6);
+
+    std::cout << "heapify constructor test passed\n";
+}

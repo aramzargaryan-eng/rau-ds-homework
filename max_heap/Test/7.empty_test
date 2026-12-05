@@ -1,0 +1,13 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void empty_test(){
+    MaxHeap<double> heap;
+    assert(heap.empty());
+    heap.push(6.7);
+    assert(!heap.empty());
+    heap.pop();
+    assert(heap.empty());
+
+    std::cout << "empty test passed\n";
+}

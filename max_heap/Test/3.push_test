@@ -1,0 +1,21 @@
+#pragma once
+#include "../MaxHeap.h"
+
+inline void push_test(){
+    MaxHeap<size_t> heap;
+    assert(heap.empty());
+    heap.push(67);
+    assert(heap.size() == 1);
+    assert(heap.top() == 67);
+    
+    heap.push(711);
+    assert(heap.size() == 2);
+    assert(heap.top() == 711);
+
+    heap.push(43);
+    assert(heap.top() == 711);
+
+    heap.clear();
+
+    std::cout << "push test passed\n";
+}
