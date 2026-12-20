@@ -1,0 +1,28 @@
+#pragma once
+#include "../hash_set.h"
+
+inline void remove_test(){
+    HashSet<int> set(107);
+    set.insert(45);
+    set.insert(62);
+    set.insert(34);
+    set.insert(45);
+    set.insert(57);
+    set.insert(89);
+
+    set.remove(45);
+    assert(!set.contains(45));
+    set.remove(62);
+    assert(!set.contains(62));
+    set.remove(34);
+    assert(!set.contains(34));
+    set.remove(57);
+    assert(!set.contains(57));
+    set.remove(89);
+    assert(!set.contains(89));
+    assert(!set.contains(109));
+    set.remove(109);
+    assert(!set.contains(109));
+    
+    std::cout << "remove test passed\n";
+}

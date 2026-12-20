@@ -1,0 +1,19 @@
+#pragma once
+#include "../hash_set.h"
+
+
+inline void constructor_test(){
+    HashSet<int> h;
+    assert(!h.contains(36));
+    
+    bool thrown = false;
+    try{
+        HashSet<int> set(0);
+    }
+    catch(const std::invalid_argument&){
+        thrown = true;
+    }
+    assert(thrown);
+
+    std::cout << "constructor test passed\n";
+}

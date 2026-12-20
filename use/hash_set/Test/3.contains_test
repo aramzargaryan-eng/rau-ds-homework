@@ -1,0 +1,20 @@
+#pragma once
+#include "../hash_set.h"
+
+inline void contains_test(){
+    HashSet<int> set;
+
+    set.insert(34);
+    set.insert(67);
+
+    assert(set.contains(34));
+    assert(set.contains(67));
+    assert(!set.contains(911));
+
+    set.remove(67);
+    assert(!set.contains(67));
+    set.remove(34);
+    assert(!set.contains(34));
+
+    std::cout << "contains test passed\n";
+}
